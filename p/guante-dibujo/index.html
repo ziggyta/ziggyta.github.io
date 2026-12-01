@@ -11,7 +11,7 @@
 <meta property="og:description" content="Dos dedos, anti-touch. Ideal para lápices sin rechazo de palma. ₲15.000. Pedidos por WhatsApp.">
 <meta property="og:type" content="product">
 <meta property="og:url" content="https://ziggyta.github.io/p/guante-dibujo/">
-<meta property="og:image" content="https://ziggyta.github.io/fotos/GUA-2D.jpg?v=mx4vc91m">
+<meta property="og:image" content="https://ziggyta.github.io/fotos/GUA-2D.jpg?v=mx4w0n5d">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b1b31">
 <link rel="icon" href="fotos/logo.jpg">
@@ -461,10 +461,10 @@ function entPaint() {
   const falta = !m ? "Elegí la forma de entrega." : conDia && !slot ? "Elegí el día y el horario." :
     m === "interior" && !(e.ciu || "").trim() ? "Escribí tu ciudad." : m === "interior" && !e.tra ? "Elegí la transportadora." : "";
   const lines = [];
-  if (m) lines.push("Entrega: " + (m === "interior" && e.tra ? "Envío al interior por " + e.tra : ENT_METODOS[m]));
-  if (slot) lines.push("Día y horario: " + slot.t);
-  if (m === "delivery" || m === "uber") lines.push("Te mando mi ubicación a continuación.");
-  if (m === "interior" && e.ciu) lines.push("Ciudad: " + e.ciu.trim());
+  if (m) lines.push("🚚 *Entrega:* " + (m === "interior" && e.tra ? "Envío al interior por " + e.tra : ENT_METODOS[m]));
+  if (slot) lines.push("📅 *Día y horario:* " + slot.t);
+  if (m === "interior" && e.ciu) lines.push("📍 *Ciudad:* " + e.ciu.trim());
+  if (m === "delivery" || m === "uber") lines.push("📍 Te mando mi ubicación a continuación.");
   return { falta, lines };
 }
 const entUpd = (k, ev) => $(k === "met" ? "entmet" : k === "dia" ? "entdia" : k === "ciu" ? "entciu" : "enttra").addEventListener(ev, x => { const e = entGet(); e[k] = x.target.value; entSet(e); });
@@ -496,7 +496,7 @@ function cartPaint() {
   const lines = items.map(i => "• " + i.q + " × " + i.p.name + (i.p.vars.length > 1 || i.p.always ? " (" + i.v.label + ")" : "") + " — " + gs(i.q * i.v.price));
   if (combos) lines.push("• Combo lápiz universal + guante: −" + gs(desc));
   const ent = entPaint();
-  const msg = "¡Hola Ziggy! Quiero hacer este pedido:\n" + lines.join("\n") + "\nTotal: " + gs(total) + (ent.lines.length ? "\n\n" + ent.lines.join("\n") + "\n(Sujeto a confirmación)" : "") + "\n\n¿Está todo disponible?";
+  const msg = "¡Hola Ziggy! Quiero hacer este pedido:\n\n🛒 *Productos*\n" + lines.join("\n") + "\n\n💰 *Total:* " + gs(total) + (ent.lines.length ? "\n\n" + ent.lines.join("\n") + "\n_(Sujeto a confirmación)_" : "") + "\n\n¿Está todo disponible?";
   $("cartsend").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
   $("cartsend").setAttribute("aria-disabled", ent.falta ? "true" : "false");
   if (!ent.falta) $("entwarn").hidden = true;
