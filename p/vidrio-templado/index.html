@@ -6,12 +6,12 @@
 <title>Lámina de vidrio templado · Ziggy</title>
 <base href="/">
 <link rel="canonical" href="https://ziggyta.github.io/p/vidrio-templado/">
-<meta name="description" content="Elegí tu dispositivo. ₲110.000. Pedidos por WhatsApp.">
+<meta name="description" content="Lámina de vidrio templado para proteger la pantalla contra rayones y golpes. Importante: elegir la variante según el modelo del dispositivo. ₲110.000. Pedidos por WhatsApp.">
 <meta property="og:title" content="Lámina de vidrio templado · Ziggy">
-<meta property="og:description" content="Elegí tu dispositivo. ₲110.000. Pedidos por WhatsApp.">
+<meta property="og:description" content="Lámina de vidrio templado para proteger la pantalla contra rayones y golpes. Importante: elegir la variante según el modelo del dispositivo. ₲110.000. Pedidos por WhatsApp.">
 <meta property="og:type" content="product">
 <meta property="og:url" content="https://ziggyta.github.io/p/vidrio-templado/">
-<meta property="og:image" content="https://ziggyta.github.io/fotos/VID-A16-TRA.jpg?v=mx4ykk8t">
+<meta property="og:image" content="https://ziggyta.github.io/fotos/VID-A16-TRA.jpg?v=mx4zwqld">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b1b31">
 <link rel="icon" href="fotos/logo.jpg">
@@ -63,6 +63,7 @@ h1 { margin: 0; font: 600 clamp(27px, 7.4vw, 42px)/1.15 var(--head); letter-spac
 .info { padding: 2px 12px 13px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
 .name { margin: 0; font: 500 15px/1.28 var(--head); }
 .note { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.35; }
+.info .note { white-space: pre-line; }
 .vars { display: flex; flex-wrap: wrap; gap: 5px; }
 .var { border: 1px solid var(--line); background: var(--white); border-radius: 3px; padding: 5px 7px; font-size: 13px; font-weight: 700; color: var(--ink); text-align: left; }
 .var[aria-pressed="true"] { border-color: var(--green); background: var(--tint); color: var(--green); }
@@ -273,67 +274,66 @@ const ONLY = document.documentElement.dataset.product || "";
 // La página como-pedir/ trae data-page="como-pedir" en el <html>.
 const HOWPAGE = document.documentElement.dataset.page === "como-pedir";
 const CATALOG = [
-  { id: "combo-lapiz-guante", cat: "lapices", name: "Combo lápiz capacitivo universal + guante", note: "Lápiz con cable de carga y puntas de repuesto, más guante anti-touch de dos dedos.", vars: [
+  { id: "combo-lapiz-guante", cat: "lapices", name: "Combo lápiz capacitivo universal + guante", note: "Lápiz capacitivo universal (no tiene rechazo de palma) con cable de carga y puntas de repuesto + guante anti-touch de dos dedos para apoyar la mano sin que la pantalla lo detecte. Sirve para Windows, Android e iOS.", vars: [
     { label: "Blanco", photo: "COMBO-LAP-GUA-BLA", price: 45000, was: 55000, stock: 0, uses: [["lapiz-universal", "Blanco, con repuestos"], ["guante-dibujo", "Negro"]] },
     { label: "Negro", photo: "COMBO-LAP-GUA-NEG", price: 45000, was: 55000, stock: 0, uses: [["lapiz-universal", "Negro, con repuestos"], ["guante-dibujo", "Negro"]] } ] },
-  { id: "lapiz-universal", cat: "lapices", name: "Lápiz capacitivo universal", note: "Con cable de carga.", vars: [
+  { id: "lapiz-universal", cat: "lapices", name: "Lápiz capacitivo universal", note: "Stylus capacitivo universal con cable de carga tipo C. No tiene rechazo de palma. Sirve para Windows, Android e iOS.\nImportante: la precisión puede variar de un dispositivo a otro.", vars: [
     { label: "Blanco, con repuestos", photo: "LAP-CAP-BLA", price: 40000, was: 70000, stock: 7 },
     { label: "Negro, con repuestos", photo: "LAP-CAP-NEG", price: 40000, was: 70000, stock: 3 },
     { label: "Blanco, sin repuestos", photo: "LAP-CAP-BLA", price: 35000, was: 55000, stock: 1 } ] },
-  { id: "lapiz-ipad", cat: "lapices", name: "Lápiz compatible con iPad", note: "Solo para iPad de 2018 en adelante. En caja sellada, con rechazo de palma. Incluye 2 puntas de repuesto.", vars: [
+  { id: "lapiz-ipad", cat: "lapices", name: "Apple Pencil Alternativo", note: "Stylus genérico compatible con iPad, con rechazo de palma. Incluye cable para carga y 2 puntas de repuesto.\nImportante: solo funciona en iPad modelo 2018 en adelante.", vars: [
     { label: "Negro", photo: "APP-PEN-NEG", price: 55000, was: 60000, stock: 1 },
     { label: "Rosa", photo: "APP-PEN-ROS", price: 55000, was: 60000, stock: 0 },
     { label: "Blanco", photo: "APP-PEN-BLA", price: 55000, was: 60000, stock: 0 } ] },
-  { id: "lapiz-maggle", cat: "lapices", name: "Lápiz universal Maggle", note: "Lápiz de precisión con punta de disco.", vars: [
+  { id: "lapiz-maggle", cat: "lapices", name: "Lápiz universal Maggle", note: "Stylus universal de precisión con punta de disco. No necesita carga ni Bluetooth. No tiene rechazo de palma. Sirve para todo tipo de pantalla capacitiva.", vars: [
     { label: "Blanco", photo: "LAP-STY-BLA", price: 30000, was: 50000, stock: 0 } ] },
-  { id: "spen-celular", cat: "lapices", name: "Lápiz tipo S Pen para celular Samsung", note: "Genérico. Para celulares Samsung con S Pen de fábrica (Note y Galaxy S Ultra). Sin Bluetooth. No sirve para Z Fold.", vars: [
+  { id: "spen-celular", cat: "lapices", name: "Lápiz tipo S Pen para celular Samsung", note: "S Pen para celulares Samsung. Sin Bluetooth.\nImportante: apto sólo para celulares que traen S Pen de fábrica (línea Note y Galaxy S Ultra).", vars: [
     { label: "Negro, sin Bluetooth", photo: "SPN-CEL-NEG", price: 80000, stock: 2 } ] },
-  { id: "spen-tablet", cat: "lapices", name: "Lápiz tipo S Pen para tablet Samsung", note: "Genérico, compatible con tablets Samsung.", vars: [
+  { id: "spen-tablet", cat: "lapices", name: "Lápiz tipo S Pen para tablet Samsung", note: "S Pen para tablets Samsung. Sin Bluetooth.\nImportante: apto sólo para tablets que traen S Pen de fábrica (línea Galaxy Tab S y Tab S FE).", vars: [
     { label: "Negro, sin Bluetooth", photo: "SPN-TAB-NEG", price: 80000, stock: 3 } ] },
-  { id: "puntas-spen-clasicas", cat: "puntas", name: "Puntas clásicas para S Pen", note: "Pack de 5. Para S Pen de tablets y celulares Samsung. No sirven para el S Pen de punta cónica (Tab S11 en adelante).", vars: [
+  { id: "puntas-spen-clasicas", cat: "puntas", name: "Puntas clásicas para S Pen", note: "Pack de 5 puntas de repuesto para S Pen de tablets y celulares Samsung. Incluye pinza de extracción.\nImportante: compatibles hasta la Galaxy Tab S10 y variantes. No compatibles con el S Pen de punta cónica (Tab S11 en adelante).", vars: [
     { label: "Pack x5", photo: "PUN-CLA-NEG", price: 40000, stock: 33 } ] },
-  { id: "puntas-spen-titanio", cat: "puntas", name: "Puntas de titanio para S Pen", note: "Compatibles, de metal. No sirven para el S Pen de punta cónica (Tab S11 en adelante).", vars: [
+  { id: "puntas-spen-titanio", cat: "puntas", name: "Puntas de titanio para S Pen", note: "Puntas de aleación de titanio para S Pen de tablets y celulares Samsung. Mayor durabilidad que las clásicas.\nRecomendado: usar solo con lámina protectora.\nImportante: compatibles hasta la Galaxy Tab S10 y variantes. No compatibles con el S Pen de punta cónica (Tab S11 en adelante).", vars: [
     { label: "1 unidad", photo: "PUN-TIT-MET", price: 40000, stock: 2 },
     { label: "2 unidades", photo: "PUN-TIT-MET", price: 70000, stock: 1 } ] },
-  { id: "puntas-spen-soft", cat: "puntas", name: "Puntas soft para S Pen", note: "Pack de 3. Solo para el S Pen nuevo de punta cónica (Galaxy Tab S11, Tab S12 y modelos más recientes). No sirven para S Pen de modelos anteriores.", vars: [
+  { id: "puntas-spen-soft", cat: "puntas", name: "Puntas soft para S Pen", note: "Pack de 3 puntas soft de repuesto para S Pen.\nImportante: compatibles con Galaxy Tab S11 en adelante. No compatibles con S Pen de punta clásica (hasta Tab S10).", vars: [
     { label: "Pack x3", photo: "PUN-SOF-BLA", price: 40000, stock: 1 } ] },
-  { id: "puntas-apple-pencil", cat: "puntas", name: "Set de puntas compatibles con Apple Pencil", note: "Set mixto de 6 unidades.", vars: [
+  { id: "puntas-apple-pencil", cat: "puntas", name: "Set de puntas compatibles con Apple Pencil", note: "Set mixto de 6 puntas de repuesto para Apple Pencil.\nImportante: compatibles con Apple Pencil 1.ª y 2.ª generación.", vars: [
     { label: "Set x6", photo: "SET-PUN-MIX", price: 60000, stock: 3 } ] },
-  { id: "puntas-lenovo", cat: "puntas", name: "Puntas para Lenovo Precision Pen", note: "Elegí según tu lápiz.", vars: [
+  { id: "puntas-lenovo", cat: "puntas", name: "Puntas para Lenovo Precision Pen", note: "Puntas de repuesto para Lenovo Precision Pen.\nImportante: elegir la versión según el modelo del lápiz (Precision Pen 2 o Precision Pen 3). No son intercambiables entre sí.", vars: [
     { label: "Precision Pen 2 (x2)", photo: "PUN-LEN2-NEG", price: 60000, stock: 3 },
     { label: "Precision Pen 3", photo: "PUN-LEN3-NEG", price: 60000, stock: 1 } ] },
-  { id: "puntas-disco", cat: "puntas", name: "Puntas de disco", note: "Paquete de 2. Para lápices con punta de disco, como el Maggle.", vars: [
+  { id: "puntas-disco", cat: "puntas", name: "Puntas de disco", note: "Puntas de disco de repuesto.\nImportante: compatibles con lápices de punta de disco, como el Maggle.", vars: [
     { label: "Paquete x2", photo: "PUN-DIS-NEG", price: 25000, stock: 2 } ] },
-  { id: "funda-impermeable", cat: "fundas", name: "Funda impermeable para celular", note: "Universal.", vars: [
+  { id: "funda-impermeable", cat: "fundas", name: "Funda impermeable para celular", note: "Funda impermeable universal para celular, con cordón para colgar. Medidas: 20,5 x 10,5 cm.", vars: [
     { label: "Negra", photo: "FUN-IMP-NEG", price: 28000, stock: 10 },
     { label: "Blanca", photo: "FUN-IMP-BLA", price: 28000, stock: 5 },
     { label: "Celeste", photo: "FUN-IMP-CEL", price: 28000, stock: 5 },
     { label: "Rosa", photo: "FUN-IMP-ROS", price: 28000, stock: 5 },
     { label: "Lila", photo: "FUN-IMP-LIL", price: 28000, stock: 4 } ] },
-  { id: "case-ipad-mini", cat: "cases", name: "Case para iPad mini 6 / mini 7", note: "Color negro, con parte trasera transparente y tapa plegable que sirve de soporte.", vars: [
+  { id: "case-ipad-mini", cat: "cases", name: "Case para iPad mini 6 / mini 7", note: "Case con parte trasera transparente y tapa plegable que funciona como soporte.\nImportante: compatible con iPad mini 6 y mini 7.", vars: [
     { label: "Negro", photo: "CAS-MINI-NEG", price: 120000, stock: 1 } ] },
-  { id: "case-ipad-a16-lapiz", cat: "cases", name: "Case para iPad A16 con lugar para el lápiz", soon: "Llega en las próximas semanas. Podés reservarlo.", vars: [
+  { id: "case-ipad-a16-lapiz", cat: "cases", name: "Case para iPad A16", note: "Case con tapa plegable que funciona como soporte, incluye compartimento para guardar el lápiz.", soon: "Llega en las próximas semanas. Podés reservarlo.", vars: [
     { label: "Negro", photo: "CAS-A16-ORI-NEG", price: 150000, stock: 2 },
     { label: "Gris", photo: "CAS-A16-ORI-GRI", price: 150000, stock: 1 },
     { label: "Rosa", photo: "CAS-A16-ORI-ROS", price: 150000, stock: 1 },
     { label: "Lila", photo: "CAS-A16-ORI-LIL", price: 150000, stock: 1 },
-    { label: "Rosa con cierre magnético", photo: "CAS-A16-ORI-RMG", price: 150000, stock: 1 } ] },
-  { id: "case-ipad-a16-floral", cat: "cases", name: "Case floral para iPad A16", soon: "Llega en las próximas semanas. Podés reservarlo.", vars: [
+    { label: "Rosa con cierre magnético", photo: "CAS-A16-ORI-RMG", price: 150000, stock: 1 },
     { label: "Floral", photo: "CAS-A16-FLO", price: 150000, stock: 1 } ] },
-  { id: "vidrio-templado", cat: "cases", name: "Lámina de vidrio templado", note: "Elegí tu dispositivo.", always: true, vars: [
+  { id: "vidrio-templado", cat: "cases", name: "Lámina de vidrio templado", note: "Lámina de vidrio templado para proteger la pantalla contra rayones y golpes.\nImportante: elegir la variante según el modelo del dispositivo.", always: true, vars: [
     { label: "iPad A16", photo: "VID-A16-TRA", price: 110000, stock: 1 } ] },
-  { id: "lamina-papel", cat: "cases", name: "Lámina símil papel", note: "Elegí tu dispositivo.", always: true, vars: [
+  { id: "lamina-papel", cat: "cases", name: "Lámina símil papel", note: "Lámina protectora con textura símil papel. Mayor control y sensación de escritura al usar lápiz.\nImportante: elegir la variante según el modelo del dispositivo.", always: true, vars: [
     { label: "iPad 10.2 (7.ª a 9.ª gen.)", photo: "LAM-PAP-102", price: 100000, stock: 1 },
     { label: "Samsung Tab S8 (pack x3)", photo: "LAM-PAP-102", price: 95000, stock: 1 } ] },
-  { id: "cordon-celular", cat: "otros", name: "Cordón ajustable para celular", note: "Universal, para colgar.", vars: [
+  { id: "cordon-celular", cat: "otros", name: "Cordón ajustable para celular", note: "Cordón ajustable de 60 cm para llevar el celular colgado.\nImportante: requiere funda. La pieza de sujeción se coloca entre el celular y la funda.", vars: [
     { label: "Rosa", photo: "COR-AJU-ROS", price: 30000, stock: 1 },
     { label: "Negro", photo: "COR-AJU-NEG", price: 30000, stock: 0 },
     { label: "Beige", photo: "COR-AJU-BEI", price: 30000, stock: 1 } ] },
-  { id: "control-gamesir", cat: "otros", name: "Control GameSir Tegenaria Lite", note: "Color gris, con cable.", vars: [
+  { id: "control-gamesir", cat: "otros", name: "Control GameSir Tegenaria Lite", note: "Control con cable USB de 2 m y latencia ultra baja (tasa de sondeo de 1000 Hz). Joysticks Hall Effect anti-deriva, vibración dual, función Turbo y 2 botones traseros programables.\nImportante: compatible con PC (Windows 10/11), Android 8.0 o superior, Nintendo Switch y Switch 2. Para celulares con entrada tipo C se requiere adaptador OTG.", vars: [
     { label: "Gris", photo: "CTR-GST-GRI", price: 170000, stock: 1 } ] },
-  { id: "soporte-pokebola", cat: "otros", name: "Soporte para control diseño Pokébola", note: "Para apoyar tu control.", vars: [
+  { id: "soporte-pokebola", cat: "otros", name: "Soporte para control diseño Pokébola", note: "Soporte decorativo impreso en 3D con diseño de Pokébola para apoyar el control.\nImportante: compatible con controles de tamaño estándar (PlayStation, Xbox, GameSir y similares).", vars: [
     { label: "Esfera", photo: "SOP-ESF", price: 60000, stock: 1 } ] },
-  { id: "guante-dibujo", cat: "otros", name: "Guante para dibujo digital", note: "Dos dedos, anti-touch. Ideal para lápices sin rechazo de palma.", vars: [
+  { id: "guante-dibujo", cat: "otros", name: "Guante para dibujo digital", note: "Guante anti-touch de dos dedos para apoyar la mano sobre la pantalla sin que la detecte.\nRecomendado: usar con lápices sin rechazo de palma.", vars: [
     { label: "Negro", photo: "GUA-2D", price: 15000, was: 20000, stock: 2 } ] },
 ];
 // Las variantes sin stock se muestran como agotadas; los productos agotados van al final.

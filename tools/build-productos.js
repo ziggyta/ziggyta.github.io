@@ -16,7 +16,7 @@ for (const p of CATALOG) {
   const v = p.vars.find(x => x.stock > 0) || p.vars[0];
   const prices = p.vars.map(x => x.price);
   const precio = p.soon ? "Llega pronto, se puede reservar." : p.vars.some(x => x.stock > 0) ? (Math.min(...prices) === Math.max(...prices) ? gs(prices[0]) : "Desde " + gs(Math.min(...prices))) + "." : "Agotado por ahora.";
-  const desc = [p.note, precio, "Pedidos por WhatsApp."].filter(Boolean).join(" ");
+  const desc = [p.note && p.note.replace(/\s*\n\s*/g, " "), precio, "Pedidos por WhatsApp."].filter(Boolean).join(" ");
   const url = SITE + "p/" + p.id + "/";
   const head = `<title>${esc(p.name)} · Ziggy</title>
 <base href="/">
@@ -32,6 +32,13 @@ for (const p of CATALOG) {
                 .replace('<html lang="es">', `<html lang="es" data-product="${p.id}">`);
   fs.mkdirSync(path.join(root, "p", p.id), { recursive: true });
   fs.writeFileSync(path.join(root, "p", p.id, "index.html"), out);
+}
+// Productos que se unieron a otro: su link viejo redirige al nuevo.
+const REDIRECTS = { "case-ipad-a16-floral": "case-ipad-a16-lapiz" };
+for (const [from, to] of Object.entries(REDIRECTS)) {
+  const url = SITE + "p/" + to + "/";
+  fs.mkdirSync(path.join(root, "p", from), { recursive: true });
+  fs.writeFileSync(path.join(root, "p", from, "index.html"), `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Ziggy</title><link rel="canonical" href="${url}"><meta http-equiv="refresh" content="0; url=${url}"></head><body><a href="${url}">Ver producto</a></body></html>\n`);
 }
 // Página "Cómo hacer tu pedido" en como-pedir/index.html
 {
