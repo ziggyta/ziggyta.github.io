@@ -11,7 +11,7 @@
 <meta property="og:description" content="Universal. ₲28.000. Pedidos por WhatsApp.">
 <meta property="og:type" content="product">
 <meta property="og:url" content="https://ziggyta.github.io/p/funda-impermeable/">
-<meta property="og:image" content="https://ziggyta.github.io/fotos/FUN-IMP-NEG.jpg?v=mwy5ing5">
+<meta property="og:image" content="https://ziggyta.github.io/fotos/FUN-IMP-NEG.jpg?v=mx4v2viv">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b1b31">
 <link rel="icon" href="fotos/logo.jpg">
@@ -128,6 +128,13 @@ body.has-cart { padding-bottom: 72px; }
 .cart .combo { margin: 0; color: var(--coral-text); font-size: 13.5px; font-weight: 800; }
 .cart .fine { margin: 0; color: var(--muted); font-size: 13px; }
 .cart .send { display: block; text-align: center; background: #1f8f4e; color: #fff; border-radius: 3px; padding: 13px 6px; font: 600 15px/1.2 var(--head); text-decoration: none; }
+.cart .ent { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.cart .ent legend { padding: 0; margin-bottom: 2px; font: 600 15px/1.2 var(--head); }
+.cart .ent label { display: flex; flex-direction: column; gap: 4px; font: 500 13.5px/1.2 var(--head); color: var(--muted); }
+.cart .ent select, .cart .ent input { width: 100%; font: 15px/1.3 var(--body); color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 3px; padding: 9px 10px; }
+.cart .ent .hint { margin: 0; color: var(--muted); font-size: 13px; }
+.cart .warn { margin: 0; color: var(--coral-text); font-size: 13.5px; font-weight: 700; }
+.cart .send[aria-disabled="true"] { background: var(--paper); color: var(--muted); }
 .cart .empty { margin: 0; padding: 22px 18px; color: var(--muted); }
 .how { background: var(--paper); border-top: 1px solid var(--line); scroll-margin-top: env(safe-area-inset-top, 0px); }
 .how .in { padding-block: 32px 36px; display: flex; flex-direction: column; gap: 18px; }
@@ -192,9 +199,10 @@ body.has-cart { padding-bottom: 72px; }
   <a class="back" href="./">← Ver el catálogo</a>
   <h2 id="como-pedir-t">¿Cómo hacer tu pedido?</h2>
   <p>Elegí cómo querés recibirlo y escribinos por WhatsApp.</p>
+  <p class="note"><b>Días y horarios de entrega y retiro:</b> lunes de 18 a 21, y de martes a viernes de 9 a 12 o de 18 a 21. Se agendan con al menos 24 horas de anticipación, al armar tu pedido en el carrito.</p>
   <div class="steps">
-    <div class="step"><span class="n">1</span><h3>Retiro personal <small>con cita previa</small></h3><p>San Lorenzo, zona Fuente Shopping, a media cuadra de la UPA. <b>No es tienda física:</b> acordamos día y horario, y pagás al retirar.</p></div>
-    <div class="step"><span class="n">2</span><h3>Envío <small>Asunción y Gran Asunción</small></h3><p><b>Con nuestro delivery:</b> pagás en efectivo al recibir. Llega hasta 30 km a la redonda; el costo depende de la distancia y te lo confirmamos antes. Sujeto a disponibilidad del delivery.</p><p><b>Entrega inmediata:</b> por Uber o Bolt. Transferís el monto del producto antes del envío y el viaje lo pagás al conductor.</p></div>
+    <div class="step"><span class="n">1</span><h3>Retiro personal <small>con cita previa</small></h3><p>San Lorenzo, zona Fuente Shopping, a media cuadra de la UPA. <b>No es tienda física:</b> elegís el día y el horario al hacer tu pedido, y pagás al retirar.</p></div>
+    <div class="step"><span class="n">2</span><h3>Envío <small>Asunción y Gran Asunción</small></h3><p><b>Con nuestro delivery:</b> pagás en efectivo al recibir. Llega hasta 30 km a la redonda; el costo depende de la distancia y te lo confirmamos antes. Sujeto a disponibilidad del delivery.</p><p><b>Envío por Uber o Bolt:</b> en el día y horario que elijas. Transferís el monto del producto antes del envío y el viaje lo pagás al conductor.</p></div>
     <div class="step"><span class="n">3</span><h3>Envío al interior <small>por TSI o AEX</small></h3><p><b>Transferís el monto del producto antes del despacho</b> y el envío se paga en destino.</p></div>
   </div>
   <figure class="sketch" aria-labelledby="croquis-t"><h3 id="croquis-t">Zona de retiro</h3>
@@ -237,8 +245,24 @@ body.has-cart { padding-bottom: 72px; }
   <div class="ft" id="cartft">
     <p class="combo" id="cartcombo" hidden></p>
     <div class="tot"><span>Total</span><span id="carttot"></span></div>
+    <fieldset class="ent">
+      <legend>¿Cómo lo querés recibir?</legend>
+      <label>Forma de entrega<select id="entmet">
+        <option value="">Elegí una opción</option>
+        <option value="retiro">Retiro personal en San Lorenzo</option>
+        <option value="delivery">Delivery (pagás en efectivo al recibir)</option>
+        <option value="uber">Envío por Uber o Bolt</option>
+        <option value="interior">Envío al interior (TSI o AEX)</option>
+      </select></label>
+      <label id="entdial" hidden>Día y horario<select id="entdia"></select></label>
+      <p class="hint" id="entdiahint" hidden>Lunes de 18 a 21, y de martes a viernes de 9 a 12 o de 18 a 21. Con al menos 24 horas de anticipación.</p>
+      <label id="entzonal" hidden>Barrio o zona<input id="entzona" type="text" autocomplete="address-level2" placeholder="Ej.: Fernando de la Mora, barrio Pitiantuta"></label>
+      <label id="entciul" hidden>Ciudad<input id="entciu" type="text" autocomplete="address-level2" placeholder="Ej.: Encarnación"></label>
+      <label id="enttral" hidden>Transportadora<select id="enttra"><option value="">Elegí una opción</option><option>TSI</option><option>AEX</option></select></label>
+    </fieldset>
+    <p class="warn" id="entwarn" hidden></p>
     <a class="send" id="cartsend" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
-    <p class="fine">Te confirmamos el stock y coordinamos el retiro o el envío por WhatsApp.</p>
+    <p class="fine">El día y el horario quedan sujetos a confirmación. Te confirmamos el stock y la entrega por WhatsApp.</p>
   </div>
 </dialog>
 
@@ -394,6 +418,60 @@ function cartCombo(items) {
   const gua = items.filter(i => i.p.id === "guante-dibujo").reduce((a, i) => a + i.q, 0);
   return Math.min(lap, gua);
 }
+// Entrega: días y franjas que el cliente puede elegir (hora de Paraguay, UTC−3).
+// Domingo = 0, lunes = 1 … sábado = 6. Cada franja es [desde, hasta].
+const ENT_FRANJAS = { 1: [[18, 21]], 2: [[9, 12], [18, 21]], 3: [[9, 12], [18, 21]], 4: [[9, 12], [18, 21]], 5: [[9, 12], [18, 21]] };
+// Fechas sin entregas (exámenes, feriados, viajes). Formato "AAAA-MM-DD", por ejemplo "2026-12-24".
+const ENT_BLOQUEADAS = [];
+const ENT_ANTICIPACION_HS = 24;
+const ENT_METODOS = { retiro: "Retiro personal en San Lorenzo", delivery: "Delivery (pago en efectivo al recibir)", uber: "Envío por Uber o Bolt", interior: "Envío al interior" };
+const DIAS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+const EK = "ziggy-entrega";
+let entMem = {};
+function entGet() { try { return JSON.parse(localStorage.getItem(EK)) || {}; } catch (e) { return entMem; } }
+function entSet(e) { entMem = e; try { localStorage.setItem(EK, JSON.stringify(e)); } catch (x) {} cartPaint(); }
+function entSlots() {
+  const now = Date.now(), H = 3600e3, py = new Date(now - 3 * H), out = [];
+  for (let d = 0; d < 28 && out.length < 12; d++) {
+    const day = Date.UTC(py.getUTCFullYear(), py.getUTCMonth(), py.getUTCDate() + d), f = new Date(day), dow = f.getUTCDay();
+    const iso = f.toISOString().slice(0, 10);
+    if (ENT_BLOQUEADAS.includes(iso)) continue;
+    for (const [a, b] of ENT_FRANJAS[dow] || []) {
+      if (day + (a + 3) * H - now < ENT_ANTICIPACION_HS * H) continue;
+      out.push({ v: iso + "|" + a, t: DIAS[dow] + " " + f.getUTCDate() + "/" + (f.getUTCMonth() + 1) + ", de " + a + " a " + b + " h" });
+    }
+  }
+  return out;
+}
+function entPaint() {
+  const e = entGet(), m = e.met || "", conDia = m === "retiro" || m === "delivery" || m === "uber";
+  $("entmet").value = m;
+  $("entdial").hidden = $("entdiahint").hidden = !conDia;
+  $("entzonal").hidden = m !== "delivery";
+  $("entciul").hidden = $("enttral").hidden = m !== "interior";
+  let slot = null;
+  if (conDia) {
+    const sel = $("entdia"), slots = entSlots(); slot = slots.find(x => x.v === e.dia) || null;
+    sel.textContent = ""; sel.append(new Option("Elegí día y horario", ""));
+    slots.forEach(x => sel.append(new Option(x.t, x.v)));
+    sel.value = slot ? slot.v : "";
+  }
+  if (document.activeElement !== $("entzona")) $("entzona").value = e.zona || "";
+  if (document.activeElement !== $("entciu")) $("entciu").value = e.ciu || "";
+  $("enttra").value = e.tra || "";
+  const falta = !m ? "Elegí la forma de entrega." : conDia && !slot ? "Elegí el día y el horario." :
+    m === "delivery" && !(e.zona || "").trim() ? "Escribí tu barrio o zona." :
+    m === "interior" && !(e.ciu || "").trim() ? "Escribí tu ciudad." : m === "interior" && !e.tra ? "Elegí la transportadora." : "";
+  const lines = [];
+  if (m) lines.push("Entrega: " + (m === "interior" && e.tra ? "Envío al interior por " + e.tra : ENT_METODOS[m]));
+  if (slot) lines.push("Día y horario: " + slot.t);
+  if (m === "delivery" && e.zona) lines.push("Barrio o zona: " + e.zona.trim());
+  if (m === "interior" && e.ciu) lines.push("Ciudad: " + e.ciu.trim());
+  return { falta, lines };
+}
+const entUpd = (k, ev) => $(k === "met" ? "entmet" : k === "dia" ? "entdia" : k === "zona" ? "entzona" : k === "ciu" ? "entciu" : "enttra").addEventListener(ev, x => { const e = entGet(); e[k] = x.target.value; entSet(e); });
+entUpd("met", "change"); entUpd("dia", "change"); entUpd("zona", "input"); entUpd("ciu", "input"); entUpd("tra", "change");
+$("cartsend").addEventListener("click", ev => { const r = entPaint(); if (r.falta) { ev.preventDefault(); $("entwarn").textContent = r.falta; $("entwarn").hidden = false; } });
 function cartPaint() {
   const items = cartItems(), n = items.reduce((a, i) => a + i.q, 0), combos = cartCombo(items), desc = combos * 10000;
   const total = items.reduce((a, i) => a + i.q * i.v.price, 0) - desc;
@@ -419,11 +497,14 @@ function cartPaint() {
   $("carttot").textContent = gs(total);
   const lines = items.map(i => "• " + i.q + " × " + i.p.name + (i.p.vars.length > 1 || i.p.always ? " (" + i.v.label + ")" : "") + " — " + gs(i.q * i.v.price));
   if (combos) lines.push("• Combo lápiz universal + guante: −" + gs(desc));
-  const msg = "¡Hola Ziggy! Quiero hacer este pedido:\n" + lines.join("\n") + "\nTotal: " + gs(total) + "\n¿Está todo disponible?";
+  const ent = entPaint();
+  const msg = "¡Hola Ziggy! Quiero hacer este pedido:\n" + lines.join("\n") + "\nTotal: " + gs(total) + (ent.lines.length ? "\n\n" + ent.lines.join("\n") + "\n(Sujeto a confirmación)" : "") + "\n\n¿Está todo disponible?";
   $("cartsend").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+  $("cartsend").setAttribute("aria-disabled", ent.falta ? "true" : "false");
+  if (!ent.falta) $("entwarn").hidden = true;
   cardsPaint.forEach(f => f());
 }
-$("cartopen").onclick = () => $("cart").showModal();
+$("cartopen").onclick = () => { cartPaint(); $("cart").showModal(); };
 $("cartclose").onclick = () => $("cart").close();
 $("cart").addEventListener("click", e => { if (e.target === $("cart")) $("cart").close(); });
 window.addEventListener("storage", e => { if (e.key === CK) cartPaint(); });
