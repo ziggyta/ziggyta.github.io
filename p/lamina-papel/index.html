@@ -11,7 +11,7 @@
 <meta property="og:description" content="Elegí tu dispositivo. Desde ₲95.000. Pedidos por WhatsApp.">
 <meta property="og:type" content="product">
 <meta property="og:url" content="https://ziggyta.github.io/p/lamina-papel/">
-<meta property="og:image" content="https://ziggyta.github.io/fotos/LAM-PAP-102.jpg?v=mx4v2viv">
+<meta property="og:image" content="https://ziggyta.github.io/fotos/LAM-PAP-102.jpg?v=mx4v6kxf">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b1b31">
 <link rel="icon" href="fotos/logo.jpg">
@@ -133,6 +133,7 @@ body.has-cart { padding-bottom: 72px; }
 .cart .ent label { display: flex; flex-direction: column; gap: 4px; font: 500 13.5px/1.2 var(--head); color: var(--muted); }
 .cart .ent select, .cart .ent input { width: 100%; font: 15px/1.3 var(--body); color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 3px; padding: 9px 10px; }
 .cart .ent .hint { margin: 0; color: var(--muted); font-size: 13px; }
+.cart .ubi { width: 100%; background: var(--white); border: 1px solid var(--line); border-radius: 3px; padding: 10px; font: 500 14.5px/1.2 var(--head); color: var(--ink); margin-bottom: 4px; }
 .cart .warn { margin: 0; color: var(--coral-text); font-size: 13.5px; font-weight: 700; }
 .cart .send[aria-disabled="true"] { background: var(--paper); color: var(--muted); }
 .cart .empty { margin: 0; padding: 22px 18px; color: var(--muted); }
@@ -256,7 +257,7 @@ body.has-cart { padding-bottom: 72px; }
       </select></label>
       <label id="entdial" hidden>Día y horario<select id="entdia"></select></label>
       <p class="hint" id="entdiahint" hidden>Lunes de 18 a 21, y de martes a viernes de 9 a 12 o de 18 a 21. Con al menos 24 horas de anticipación.</p>
-      <label id="entzonal" hidden>Barrio o zona<input id="entzona" type="text" autocomplete="address-level2" placeholder="Ej.: Fernando de la Mora, barrio Pitiantuta"></label>
+      <div id="entubi" hidden><button class="ubi" type="button" id="entubib">📍 Agregar mi ubicación (opcional)</button><p class="hint" id="entubit">Usá esta opción si estás en el lugar de entrega. Si no, nos pasás la dirección por WhatsApp.</p></div>
       <label id="entciul" hidden>Ciudad<input id="entciu" type="text" autocomplete="address-level2" placeholder="Ej.: Encarnación"></label>
       <label id="enttral" hidden>Transportadora<select id="enttra"><option value="">Elegí una opción</option><option>TSI</option><option>AEX</option></select></label>
     </fieldset>
@@ -447,7 +448,8 @@ function entPaint() {
   const e = entGet(), m = e.met || "", conDia = m === "retiro" || m === "delivery" || m === "uber";
   $("entmet").value = m;
   $("entdial").hidden = $("entdiahint").hidden = !conDia;
-  $("entzonal").hidden = m !== "delivery";
+  $("entubi").hidden = !(m === "delivery" || m === "uber");
+  $("entubib").textContent = e.ubi ? "✓ Ubicación agregada · Quitar" : "📍 Agregar mi ubicación (opcional)";
   $("entciul").hidden = $("enttral").hidden = m !== "interior";
   let slot = null;
   if (conDia) {
@@ -456,21 +458,28 @@ function entPaint() {
     slots.forEach(x => sel.append(new Option(x.t, x.v)));
     sel.value = slot ? slot.v : "";
   }
-  if (document.activeElement !== $("entzona")) $("entzona").value = e.zona || "";
   if (document.activeElement !== $("entciu")) $("entciu").value = e.ciu || "";
   $("enttra").value = e.tra || "";
   const falta = !m ? "Elegí la forma de entrega." : conDia && !slot ? "Elegí el día y el horario." :
-    m === "delivery" && !(e.zona || "").trim() ? "Escribí tu barrio o zona." :
     m === "interior" && !(e.ciu || "").trim() ? "Escribí tu ciudad." : m === "interior" && !e.tra ? "Elegí la transportadora." : "";
   const lines = [];
   if (m) lines.push("Entrega: " + (m === "interior" && e.tra ? "Envío al interior por " + e.tra : ENT_METODOS[m]));
   if (slot) lines.push("Día y horario: " + slot.t);
-  if (m === "delivery" && e.zona) lines.push("Barrio o zona: " + e.zona.trim());
+  if ((m === "delivery" || m === "uber") && e.ubi) lines.push("Ubicación: " + e.ubi);
   if (m === "interior" && e.ciu) lines.push("Ciudad: " + e.ciu.trim());
   return { falta, lines };
 }
-const entUpd = (k, ev) => $(k === "met" ? "entmet" : k === "dia" ? "entdia" : k === "zona" ? "entzona" : k === "ciu" ? "entciu" : "enttra").addEventListener(ev, x => { const e = entGet(); e[k] = x.target.value; entSet(e); });
-entUpd("met", "change"); entUpd("dia", "change"); entUpd("zona", "input"); entUpd("ciu", "input"); entUpd("tra", "change");
+const entUpd = (k, ev) => $(k === "met" ? "entmet" : k === "dia" ? "entdia" : k === "ciu" ? "entciu" : "enttra").addEventListener(ev, x => { const e = entGet(); e[k] = x.target.value; entSet(e); });
+entUpd("met", "change"); entUpd("dia", "change"); entUpd("ciu", "input"); entUpd("tra", "change");
+$("entubib").onclick = () => {
+  const e = entGet(), t = $("entubit");
+  if (e.ubi) { delete e.ubi; entSet(e); return; }
+  if (!navigator.geolocation) { t.textContent = "Tu navegador no permite compartir la ubicación. Pasanos la dirección por WhatsApp."; return; }
+  $("entubib").textContent = "Buscando tu ubicación…";
+  navigator.geolocation.getCurrentPosition(pos => {
+    const x = entGet(); x.ubi = "https://maps.google.com/?q=" + pos.coords.latitude.toFixed(6) + "," + pos.coords.longitude.toFixed(6); entSet(x);
+  }, () => { t.textContent = "No pudimos obtener tu ubicación. Pasanos la dirección por WhatsApp."; entPaint(); }, { enableHighAccuracy: true, timeout: 15000 });
+};
 $("cartsend").addEventListener("click", ev => { const r = entPaint(); if (r.falta) { ev.preventDefault(); $("entwarn").textContent = r.falta; $("entwarn").hidden = false; } });
 function cartPaint() {
   const items = cartItems(), n = items.reduce((a, i) => a + i.q, 0), combos = cartCombo(items), desc = combos * 10000;
