@@ -6,9 +6,9 @@
 <title>Cómo hacer tu pedido · Ziggy</title>
 <base href="/">
 <link rel="canonical" href="https://ziggyta.github.io/como-pedir/">
-<meta name="description" content="Retiro con cita previa en San Lorenzo, delivery en Asunción y Gran Asunción, y envíos a todo el país. Pedidos por WhatsApp.">
+<meta name="description" content="Retiro con cita previa en San Lorenzo, envío por Uber o Bolt en Asunción y Gran Asunción, y envíos a todo el país. Pedidos por WhatsApp.">
 <meta property="og:title" content="Cómo hacer tu pedido · Ziggy">
-<meta property="og:description" content="Retiro con cita previa en San Lorenzo, delivery en Asunción y Gran Asunción, y envíos a todo el país. Pedidos por WhatsApp.">
+<meta property="og:description" content="Retiro con cita previa en San Lorenzo, envío por Uber o Bolt en Asunción y Gran Asunción, y envíos a todo el país. Pedidos por WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ziggyta.github.io/como-pedir/">
 <meta property="og:image" content="https://ziggyta.github.io/fotos/compartir.jpg?v=2">
@@ -200,10 +200,10 @@ body.has-cart { padding-bottom: 72px; }
   <a class="back" href="./">← Ver el catálogo</a>
   <h2 id="como-pedir-t">¿Cómo hacer tu pedido?</h2>
   <p>Elegí cómo querés recibirlo y escribinos por WhatsApp.</p>
-  <p class="note"><b>Días y horarios de entrega y retiro:</b> lunes de 18 a 21, y de martes a viernes de 9 a 12 o de 18 a 21. Se agendan con al menos 24 horas de anticipación, al armar tu pedido en el carrito.</p>
+  <p class="note"><b>📍 Ziggy no es una tienda física.</b> Somos un emprendimiento online: no hay local abierto al público ni horario de atención fijo. Cuando hacés tu pedido, coordinamos juntos por WhatsApp el día y la hora de entrega o retiro. Te recomendamos escribirnos con al menos 24 horas de anticipación.</p>
   <div class="steps">
-    <div class="step"><span class="n">1</span><h3>Retiro personal <small>con cita previa</small></h3><p>San Lorenzo, zona Fuente Shopping, a media cuadra de la UPA. <b>No es tienda física:</b> elegís el día y el horario al hacer tu pedido, y pagás al retirar.</p></div>
-    <div class="step"><span class="n">2</span><h3>Envío <small>Asunción y Gran Asunción</small></h3><p><b>Con nuestro delivery:</b> pagás en efectivo al recibir. Llega hasta 30 km a la redonda; el costo depende de la distancia y te lo confirmamos antes. Sujeto a disponibilidad del delivery.</p><p><b>Envío por Uber o Bolt:</b> en el día y horario que elijas. Transferís el monto del producto antes del envío y el viaje lo pagás al conductor.</p></div>
+    <div class="step"><span class="n">1</span><h3>Retiro personal <small>con cita previa</small></h3><p>San Lorenzo, zona Fuente Shopping, a media cuadra de la UPA. Coordinamos el día y la hora por WhatsApp, y pagás al retirar.</p></div>
+    <div class="step"><span class="n">2</span><h3>Envío <small>Asunción y Gran Asunción</small></h3><p><b>Envío por Uber o Bolt:</b> en el día y la hora que coordinemos por WhatsApp. Transferís el monto del producto antes del envío y el viaje lo pagás al conductor.</p></div>
     <div class="step"><span class="n">3</span><h3>Envío al interior <small>por TSI o AEX</small></h3><p><b>Transferís el monto del producto antes del despacho</b> y el envío se paga en destino.</p></div>
   </div>
   <figure class="sketch" aria-labelledby="croquis-t"><h3 id="croquis-t">Zona de retiro</h3>
@@ -248,22 +248,21 @@ body.has-cart { padding-bottom: 72px; }
     <div class="tot"><span>Total</span><span id="carttot"></span></div>
     <fieldset class="ent">
       <legend>¿Cómo lo querés recibir?</legend>
+      <p class="hint"><b>📍 Ziggy no es una tienda física:</b> no hay local ni horario de atención. El día y la hora de entrega o retiro los coordinamos por WhatsApp.</p>
       <label>Forma de entrega<select id="entmet">
         <option value="">Elegí una opción</option>
         <option value="retiro">Retiro personal en San Lorenzo</option>
-        <option value="delivery">Delivery (pagás en efectivo al recibir)</option>
         <option value="uber">Envío por Uber o Bolt</option>
         <option value="interior">Envío al interior (TSI o AEX)</option>
       </select></label>
-      <label id="entdial" hidden>Día y horario<select id="entdia"></select></label>
-      <p class="hint" id="entdiahint" hidden>Lunes de 18 a 21, y de martes a viernes de 9 a 12 o de 18 a 21. Con al menos 24 horas de anticipación.</p>
+      <p class="hint" id="entdiahint" hidden>📅 El día y la hora los coordinamos por WhatsApp. Te recomendamos pedir con al menos 24 horas de anticipación.</p>
       <p class="hint" id="entubi" hidden>📍 Después de enviar el pedido, mandanos tu ubicación por WhatsApp: 📎 → Ubicación.</p>
       <label id="entciul" hidden>Ciudad<input id="entciu" type="text" autocomplete="address-level2" placeholder="Ej.: Encarnación"></label>
       <label id="enttral" hidden>Transportadora<select id="enttra"><option value="">Elegí una opción</option><option>TSI</option><option>AEX</option></select></label>
     </fieldset>
     <p class="warn" id="entwarn" hidden></p>
     <a class="send" id="cartsend" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
-    <p class="fine">El día y el horario quedan sujetos a confirmación. Te confirmamos el stock y la entrega por WhatsApp.</p>
+    <p class="fine">Te confirmamos el stock y coordinamos el día y la hora de entrega por WhatsApp.</p>
   </div>
 </dialog>
 
@@ -429,57 +428,30 @@ function cartCombo(items) {
   const gua = items.filter(i => i.p.id === "guante-dibujo").reduce((a, i) => a + i.q, 0);
   return Math.min(lap, gua);
 }
-// Entrega: días y franjas que el cliente puede elegir (hora de Paraguay, UTC−3).
-// Domingo = 0, lunes = 1 … sábado = 6. Cada franja es [desde, hasta].
-const ENT_FRANJAS = { 1: [[18, 21]], 2: [[9, 12], [18, 21]], 3: [[9, 12], [18, 21]], 4: [[9, 12], [18, 21]], 5: [[9, 12], [18, 21]] };
-// Fechas sin entregas (exámenes, feriados, viajes). Formato "AAAA-MM-DD", por ejemplo "2026-12-24".
-const ENT_BLOQUEADAS = [];
-const ENT_ANTICIPACION_HS = 24;
-const ENT_METODOS = { retiro: "Retiro personal en San Lorenzo", delivery: "Delivery (pago en efectivo al recibir)", uber: "Envío por Uber o Bolt", interior: "Envío al interior" };
+const ENT_METODOS = { retiro: "Retiro personal en San Lorenzo", uber: "Envío por Uber o Bolt", interior: "Envío al interior" };
 const DIAS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 const EK = "ziggy-entrega";
 let entMem = {};
 function entGet() { try { return JSON.parse(localStorage.getItem(EK)) || {}; } catch (e) { return entMem; } }
 function entSet(e) { entMem = e; try { localStorage.setItem(EK, JSON.stringify(e)); } catch (x) {} cartPaint(); }
-function entSlots() {
-  const now = Date.now(), H = 3600e3, py = new Date(now - 3 * H), out = [];
-  for (let d = 0; d < 28 && out.length < 12; d++) {
-    const day = Date.UTC(py.getUTCFullYear(), py.getUTCMonth(), py.getUTCDate() + d), f = new Date(day), dow = f.getUTCDay();
-    const iso = f.toISOString().slice(0, 10);
-    if (ENT_BLOQUEADAS.includes(iso)) continue;
-    for (const [a, b] of ENT_FRANJAS[dow] || []) {
-      if (day + (a + 3) * H - now < ENT_ANTICIPACION_HS * H) continue;
-      out.push({ v: iso + "|" + a, t: DIAS[dow] + " " + f.getUTCDate() + "/" + (f.getUTCMonth() + 1) + ", de " + a + " a " + b + " h" });
-    }
-  }
-  return out;
-}
 function entPaint() {
-  const e = entGet(), m = e.met || "", conDia = m === "retiro" || m === "delivery" || m === "uber";
+  const e = entGet(), m = ENT_METODOS[e.met] ? e.met : "", conDia = m === "retiro" || m === "delivery" || m === "uber";
   $("entmet").value = m;
-  $("entdial").hidden = $("entdiahint").hidden = !conDia;
+  $("entdiahint").hidden = !conDia;
   $("entubi").hidden = !(m === "delivery" || m === "uber");
   $("entciul").hidden = $("enttral").hidden = m !== "interior";
-  let slot = null;
-  if (conDia) {
-    const sel = $("entdia"), slots = entSlots(); slot = slots.find(x => x.v === e.dia) || null;
-    sel.textContent = ""; sel.append(new Option("Elegí día y horario", ""));
-    slots.forEach(x => sel.append(new Option(x.t, x.v)));
-    sel.value = slot ? slot.v : "";
-  }
   if (document.activeElement !== $("entciu")) $("entciu").value = e.ciu || "";
   $("enttra").value = e.tra || "";
-  const falta = !m ? "Elegí la forma de entrega." : conDia && !slot ? "Elegí el día y el horario." :
-    m === "interior" && !(e.ciu || "").trim() ? "Escribí tu ciudad." : m === "interior" && !e.tra ? "Elegí la transportadora." : "";
+  const falta = !m ? "Elegí la forma de entrega." : m === "interior" && !(e.ciu || "").trim() ? "Escribí tu ciudad." : m === "interior" && !e.tra ? "Elegí la transportadora." : "";
   const lines = [];
   if (m) lines.push("🚚 *Entrega:* " + (m === "interior" && e.tra ? "Envío al interior por " + e.tra : ENT_METODOS[m]));
-  if (slot) lines.push("📅 *Día y horario:* " + slot.t);
+  if (conDia) lines.push("📅 *Día y horario:* a coordinar por WhatsApp");
   if (m === "interior" && e.ciu) lines.push("📍 *Ciudad:* " + e.ciu.trim());
   if (m === "delivery" || m === "uber") lines.push("📍 Te mando mi ubicación a continuación.");
   return { falta, lines };
 }
-const entUpd = (k, ev) => $(k === "met" ? "entmet" : k === "dia" ? "entdia" : k === "ciu" ? "entciu" : "enttra").addEventListener(ev, x => { const e = entGet(); e[k] = x.target.value; entSet(e); });
-entUpd("met", "change"); entUpd("dia", "change"); entUpd("ciu", "input"); entUpd("tra", "change");
+const entUpd = (k, ev) => $(k === "met" ? "entmet" : k === "ciu" ? "entciu" : "enttra").addEventListener(ev, x => { const e = entGet(); e[k] = x.target.value; entSet(e); });
+entUpd("met", "change"); entUpd("ciu", "input"); entUpd("tra", "change");
 $("cartsend").addEventListener("click", ev => { const r = entPaint(); if (r.falta) { ev.preventDefault(); $("entwarn").textContent = r.falta; $("entwarn").hidden = false; } });
 function cartPaint() {
   const items = cartItems(), n = items.reduce((a, i) => a + i.q, 0), combos = cartCombo(items), desc = combos * 10000;

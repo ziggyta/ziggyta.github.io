@@ -42,7 +42,7 @@ for (const [from, to] of Object.entries(REDIRECTS)) {
 }
 // Página "Cómo hacer tu pedido" en como-pedir/index.html
 {
-  const desc = "Retiro con cita previa en San Lorenzo, delivery en Asunción y Gran Asunción, y envíos a todo el país. Pedidos por WhatsApp.";
+  const desc = "Retiro con cita previa en San Lorenzo, envío por Uber o Bolt en Asunción y Gran Asunción, y envíos a todo el país. Pedidos por WhatsApp.";
   const head = `<title>Cómo hacer tu pedido · Ziggy</title>
 <base href="/">
 <link rel="canonical" href="${SITE}como-pedir/">
