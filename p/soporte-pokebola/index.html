@@ -11,7 +11,7 @@
 <meta property="og:description" content="Soporte decorativo impreso en 3D con diseño de Pokébola para apoyar el control. Importante: compatible con controles de tamaño estándar (PlayStation, Xbox, GameSir y similares). ₲60.000. Pedidos por WhatsApp.">
 <meta property="og:type" content="product">
 <meta property="og:url" content="https://ziggyta.github.io/p/soporte-pokebola/">
-<meta property="og:image" content="https://ziggyta.github.io/fotos/SOP-ESF.jpg?v=mxt8w7ln">
+<meta property="og:image" content="https://ziggyta.github.io/fotos/SOP-ESF.jpg?v=mxt8zn70">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b1b31">
 <link rel="icon" href="fotos/logo.jpg">
@@ -272,7 +272,8 @@ const WA = "595984488787";
 const ONLY = document.documentElement.dataset.product || "";
 // La página como-pedir/ trae data-page="como-pedir" en el <html>.
 const HOWPAGE = document.documentElement.dataset.page === "como-pedir";
-const CATALOG = [
+const FOTO_V = "mxt8zn70";
+  const CATALOG = [
   { id: "combo-lapiz-guante", cat: "lapices", name: "Combo lápiz capacitivo universal + guante", note: "Lápiz capacitivo universal (no tiene rechazo de palma) con cable de carga y puntas de repuesto + guante anti-touch de dos dedos para apoyar la mano sin que la pantalla lo detecte. Sirve para Windows, Android e iOS.", vars: [
     { label: "Blanco", photo: "COMBO-LAP-GUA-BLA", price: 45000, was: 55000, stock: 0, uses: [["lapiz-universal", "Blanco, con repuestos"], ["guante-dibujo", "Negro"]] },
     { label: "Negro", photo: "COMBO-LAP-GUA-NEG", price: 45000, was: 55000, stock: 0, uses: [["lapiz-universal", "Negro, con repuestos"], ["guante-dibujo", "Negro"]] } ] },
@@ -379,7 +380,7 @@ function card(p) {
   if (ONLY) { const sh = tag("button", "share", "Compartir este producto"); sh.type = "button"; sh.onclick = async () => { const url = location.origin + location.pathname; try { if (navigator.share) { await navigator.share({ title: p.name + " · Ziggy", url }); return; } await navigator.clipboard.writeText(url); sh.textContent = "Link copiado ✓"; setTimeout(() => sh.textContent = "Compartir este producto", 2000); } catch (e) {} }; bottom.append(sh); }
   function paint() {
     const v = p.vars[pick.i];
-    img.src = "fotos/" + v.photo + ".jpg"; img.alt = p.name + " " + v.label;
+    img.src = "fotos/" + v.photo + ".jpg?v=" + FOTO_V; img.alt = p.name + " " + v.label;
     now.textContent = gs(v.price); was.textContent = v.was ? gs(v.was) : ""; was.hidden = !v.was;
     off.hidden = !v.was; if (v.was) off.textContent = "-" + Math.round((v.was - v.price) / v.was * 100) + "%";
     last.hidden = v.stock > 2;
@@ -461,7 +462,7 @@ function cartPaint() {
   const ul = $("cartlist"); ul.textContent = "";
   items.forEach(i => {
     const li = tag("li"), im = tag("img"), t = tag("div", "it", i.p.name), sub = tag("div", "sub", gs(i.q * i.v.price));
-    im.src = "fotos/" + i.v.photo + ".jpg"; im.alt = "";
+    im.src = "fotos/" + i.v.photo + ".jpg?v=" + FOTO_V; im.alt = "";
     if (i.p.vars.length > 1 || i.p.always) t.append(tag("small", null, i.v.label));
     const qty = tag("div", "qty"), mi = tag("button", null, "−"), pl = tag("button", null, "+"), num = tag("span", null, i.q);
     mi.type = pl.type = "button"; mi.setAttribute("aria-label", "Uno menos"); pl.setAttribute("aria-label", "Uno más");

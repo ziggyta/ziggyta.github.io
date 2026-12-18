@@ -3,7 +3,7 @@
 // Volver a correrlo cada vez que cambie el catálogo (stock, precios, productos).
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
-const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+let html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const src = html.slice(html.indexOf("const CATALOG = ["), html.indexOf("];", html.indexOf("const CATALOG = [")) + 2);
 const CATALOG = new Function(src + "; return CATALOG;")();
 for (const p of CATALOG) for (const v of p.vars) if (v.uses) v.stock = Math.min(...v.uses.map(([id, label]) => { const q = CATALOG.find(x => x.id === id); const w = q && q.vars.find(x => x.label === label); return w ? w.stock : 0; }));
@@ -11,6 +11,9 @@ const SITE = "https://ziggyta.github.io/";
 const gs = n => "₲" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 const esc = t => String(t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const ver = Date.now().toString(36);
+// Versión de las fotos: obliga al navegador a bajar las fotos nuevas en vez de usar las guardadas.
+html = html.replace(/const FOTO_V = "[^"]*";/, `const FOTO_V = "${ver}";`);
+fs.writeFileSync(path.join(root, "index.html"), html);
 fs.rmSync(path.join(root, "p"), { recursive: true, force: true });
 for (const p of CATALOG) {
   const v = p.vars.find(x => x.stock > 0) || p.vars[0];
